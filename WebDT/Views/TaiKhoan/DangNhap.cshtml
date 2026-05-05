@@ -1,0 +1,113 @@
+﻿@model WebDT.Models.ModelLogin
+
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+}
+
+<div class="login-wrapper">
+    @using (Html.BeginForm("DangNhap", "TaiKhoan", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+    <div style="margin:20px" class="container">
+        <div class="login-container">
+            <div class="login-image">
+                <img src="~/Content/img/login.png" alt="Logo" />
+            </div>
+
+            <div class="login-form">
+                <h4 class="login-title"><b>Đăng nhập</b></h4>
+                <hr />
+
+                <div class="form-group">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success"><p>@TempData["Success"]</p></div>
+                    }
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.UserName, new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", placeholder = "Tên đăng nhập" })
+                    @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Password, new { @class = "control-label" })
+                    @Html.PasswordFor(model => model.Password, new { @class = "form-control", placeholder = "Mật khẩu" })
+                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Đăng nhập" class="btn btn-primary btn-block" />
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+
+<style>
+        input[type="text"], input[type="password"], input[type="email"]{
+            width:100%
+        }
+    .login-wrapper {
+        display: flex;
+    
+        justify-content: center;
+        align-items: center;
+        background-color: #f4f4f4;
+    }
+
+    .login-container {
+        display: flex;
+        
+        width: 100%;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background-color: white;
+        padding: 30px;
+        overflow: hidden;
+    }
+
+    .login-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .login-image img {
+            max-width: 80%;
+        }
+
+    .login-form {
+        flex: 1;
+        padding: 20px;
+    }
+
+    .login-title {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .btn-block {
+        width: 100%;
+    }
+
+    .alert-success {
+        margin-top: 10px;
+        text-align: center;
+    }
+</style>

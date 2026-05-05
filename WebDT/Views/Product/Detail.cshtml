@@ -1,0 +1,367 @@
+﻿@model WebDT.Models.EF.Product
+
+@{
+    ViewBag.Title = "Thông tin sản phẩm";
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+    var dexuat = (List<WebDT.Models.EF.Product>)ViewBag.dexuat;
+    var daxem = (List<WebDT.Models.EF.Product>)Session["ProductSeen"];
+    var lstReview = ViewBag.lstReview as List<WebDT.Models.EF.Review>;
+}
+
+@Styles.Render("~/css/detail")
+@Scripts.Render("~/js/detail")
+
+
+<div class="single-product-area">
+    <div class="zigzag-bottom"></div>
+    <div style="padding:0" class="container">
+        <div class="row">
+            @*<div class="col-md-4">
+                <div class="single-sidebar">
+                    <h2 class="sidebar-title">Điện thoại cùng loại</h2>
+                    @Html.Action("sanphamcungloai", "Product", new { id = @Model.categoryid })
+                </div>
+
+
+            </div>*@
+
+            <div class="col-md-8">
+                <div class="product-content-right">
+                    <div class="product-breadcroumb">
+                        @Html.ActionLink("Trang chủ", "Index", "Default")
+                        <a href="">@Model.name</a>
+                    </div>
+
+                    <div style="width:1170px;display:flex">
+                        <div style="width:50%">
+                            <div class="product-images">
+                                <div class="product-main-img">
+                                    <img src="~/Content/img/@Model.img" alt="">
+                                </div>
+
+                                <div class="product-gallery">
+                                    <img src="img/product-thumb-1.jpg" alt="">
+                                    <img src="img/product-thumb-2.jpg" alt="">
+                                    <img src="img/product-thumb-3.jpg" alt="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="width:50%; margin-top:50px;">
+                            <div class="product-inner">
+                                <!-- Tên sản phẩm -->
+                                <h2 class="product-name">@Model.name</h2>
+
+                                <!-- Giá sản phẩm -->
+                                <div class="product-inner-price">
+                                    @if (Model.newprice != null)
+                                    {
+                                        <ins style="color:red">@string.Format("{0:0,0 VNĐ}", Model.newprice)</ins>
+                                        <del style="color:lightpink">@string.Format("{0:0,0 VNĐ}", Model.price)</del>
+                                    }
+                                    else
+                                    {
+                                        <ins style="color:red">@string.Format("{0:0,0 VNĐ}", Model.price)</ins>
+                                    }
+                                </div>
+
+                                <!-- Thể loại sản phẩm -->
+                                <div class="product-inner-category" style="margin-top:15px;">
+                                    <p><i class="fas fa-tags"></i> Thể loại: <a href="#">@Model.name</a></p>
+                                </div>
+
+                                <!-- Thông tin khác -->
+                                <div class="product-inner-info" style="margin-top:20px; font-size:14px;">
+                                    <!-- Miễn phí ship -->
+                                    <p><i class="fas fa-truck"></i> Miễn phí vận chuyển</p>
+
+                                    <!-- Bảo hành -->
+                                    <p><i class="fas fa-shield-alt"></i> Bảo hành 12 tháng</p>
+
+                                    <!-- Khuyến mãi -->
+                                    <p><i class="fas fa-gift"></i> Khuyến mãi: Giảm 10% cho đơn hàng đầu tiên</p>
+                                </div>
+
+                                <!-- Form thêm vào giỏ hàng và mua ngay -->
+                                <form action="/them-gio-hang?productId=@Model.id&quantity=1" class="#">
+                                    <div>
+                                        <!-- Thêm vào giỏ hàng với icon giỏ -->
+                                        <a class="add_to_cart_button" style="padding:8px" data-quantity="1" data-product_sku="" data-product_id="70" rel="nofollow" href="/them-gio-hang?productId=@Model.id&quantity=1">
+                                            <i class="fas fa-cart-plus"></i> Thêm vào Giỏ
+                                        </a>
+
+                                        <!-- Mua ngay với icon giỏ hàng -->
+                                        <a href="/mua-ngay/@Model.id" class="btn btn-warning" style="padding:8px">
+                                            <i class="fas fa-bolt"></i> Mua ngay
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div role="tabpanel">
+                        <ul style="text-align:start" class="product-tab" role="tablist">
+                            <li role="presentation" class="active"><a href="#home" aria-controls="home" role="tab" data-toggle="tab">Miêu tả chi tiết</a></li>
+                            <li role="presentation"><a href="#profile" aria-controls="profile" role="tab" data-toggle="tab">Đánh giá</a></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div role="tabpanel" class="tab-pane fade in active" id="home">
+                                <h2>Chi tiết sản phẩm</h2>
+                                <p>@Html.Raw(Model.description)</p>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade" id="profile">
+                                
+                                <div class="row" id="reviews">
+                                    <h2 class="related-products-title">@lstReview.Count đánh giá</h2>
+
+
+
+                                    @if (lstReview.Count == 0)
+                                    {
+                                        <div class="col-md-12">
+                                            <div class="col-md-2"></div>
+                                            <div class="col-md-8">
+                                                <span>Sản phẩm chưa có đánh giá</span>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        foreach (var item in lstReview)
+                                        {
+                                            <div class="col-md-12 review" style="margin-bottom: 20px; border-bottom: 1px solid #D8D8D8;">
+                                                <ul>
+                                                    <li><a href=""><i class="fa fa-user"></i>@item.User.name</a></li>
+                                                    <li><a href=""><i class="fa fa-clock-o"></i>@item.CreatedDate.Value.ToString("hh:mm tt")</a></li>
+                                                    <li><a href=""><i class="fa fa-calendar-o"></i>@item.CreatedDate.Value.ToString("dd-MM-yyyy")</a></li>
+                                                </ul>
+                                                <div class="row">
+                                                    <div class="col-xs-5" style="color: gold; font-size:5px">
+                                                        <input type="hidden" value="@item.Rating" class="rating" data-filled="fa fa-star fa-3x" data-empty="fa fa-star-o fa-3x" data-start="5" data-stop="10" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="review-content">
+                                                    <p>
+                                                        @item.Content
+                                                    </p>
+                                                </div>
+
+                                            </div>
+                                        }
+                                    }
+
+                          
+                                </div>
+                                @*<div class="submit-review">
+            <p><label for="name">Họ Tên</label> <input name="name" type="text"></p>
+            <p><label for="email">Email</label> <input name="email" type="email"></p>
+            <div class="rating-chooser">
+                <p>Xếp hạng</p>
+
+                <div class="rating-wrap-post">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                </div>
+            </div>
+            <p><label for="review">Đánh giá của bạn</label> <textarea name="review" id="" cols="30" rows="10"></textarea></p>
+            <p><input type="submit" value="Gửi"></p>
+        </div>*@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="product-images">
+                            <div class="product-main-img">
+                                <img src="img/product-2.jpg" alt="">
+                            </div>
+
+                            <div class="product-gallery">
+                                <img src="img/product-thumb-1.jpg" alt="">
+                                <img src="img/product-thumb-2.jpg" alt="">
+                                <img src="img/product-thumb-3.jpg" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-9">
+                <div class="related-products-wrapper">
+                    <h2 class="related-products-title">Đề xuất</h2>
+                    <div class="related-products-carousel">
+                        @foreach (var item in dexuat)
+                        {
+                            <div class="single-product">
+                                <div class="product-f-image">
+                                  <div>
+                                      <img style="height:212px;object-fit:contain" src="~/Content/img/@item.img" alt="">
+                                  </div>
+                                    <div class="product-hover">
+                                        <a href="/them-gio-hang?productId=@item.id&quantity=1" class="add-to-cart-link"><i class="fa fa-shopping-cart"></i>Thêm vào giỏ</a>
+                                        <a href="/san-pham/@item.meta/@item.id" class="view-details-link"><i class="fa fa-link"></i>Thông tin</a>
+                                    </div>
+                                </div>
+
+                                <h2><a href="/san-pham/@item.meta/@item.id">@item.name</a></h2>
+
+                                <div class="product-carousel-price">
+                                    @if (item.newprice != null)
+                                    {<ins style="color:red">@string.Format("{0:0,0 VNĐ}", item.newprice)</ins>
+                                    <del style="color:lightpink">@string.Format("{0:0,0 VNĐ}", item.price)</del> }
+                                else
+                                {
+                                    <ins style="color:red">@string.Format("{0:0,0 VNĐ}", item.price)</ins>
+                                }
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        @if (daxem != null)
+        {
+            <div class="row">
+                <div class="col-md-9">
+                    <div class="related-products-wrapper">
+                        <h2 class="related-products-title">Sản phẩm đã xem</h2>
+                        <div class="related-products-carousel">
+                            @foreach (var item in daxem)
+                            {
+                                <div class="single-product">
+                                    <div class="product-f-image">
+                                      <div>
+                                          <img style="height:212px;object-fit:contain" src="~/Content/img/@item.img" alt="">
+                                      </div>
+                                        <div class="product-hover">
+                                            <a href="/them-gio-hang?productId=@item.id&quantity=1" class="add-to-cart-link"><i class="fa fa-shopping-cart"></i>Thêm vào giỏ</a>
+                                            <a href="/san-pham/@item.meta/@item.id" class="view-details-link"><i class="fa fa-link"></i>Thông tin</a>
+                                        </div>
+                                    </div>
+
+                                    <h2><a href="/san-pham/@item.meta/@item.id">@item.name</a></h2>
+
+                                    <div class="product-carousel-price">
+                                        @if (item.newprice != null)
+                                        {<ins style="color:red">@string.Format("{0:0,0 VNĐ}", item.newprice)</ins>
+                                        <del style="color:lightpink">@string.Format("{0:0,0 VNĐ}", item.price)</del> }
+                                    else
+                                    {
+                                        <ins style="color:red">@string.Format("{0:0,0 VNĐ}", item.price)</ins>
+                                    }
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+
+        <div class="row" id="reviews" style="padding:0">
+           
+
+
+
+ 
+            @if (Session["UserID"] != null)
+            {
+                <div class="col-sm-12">
+
+                    <form action="#">
+                        <div class="row">
+                         
+                            <div class="col-xs-5" style="color: gold;">
+                                <input type="hidden" id="point_review" class="rating" data-filled="fa fa-star fa-3x" data-empty="fa fa-star-o fa-3x" data-start="5" data-stop="10" />
+                            </div>
+                        </div>
+                      
+                        <textarea name="" placeholder="Nhập đánh giá của bạn..." id="text_review"></textarea>
+                        <button type="button" class="btn btn-default pull-right" id="btn-review" data-userid="@Session["UserID"]">
+                            Gửi đánh giá
+                        </button>
+                    </form>
+
+                </div>
+            }
+            else
+            {
+                <div class="col-md-12">
+                    <div class="col-md-3"></div>
+                    <div class="col-md-8">
+                        <p>Bạn vui lòng đăng nhập để đánh giá sản phẩm</p>
+                    </div>
+                    <div class="col-md-4"></div>
+                    <div class="col-md-8">
+                        <a href="/dang-nhap" class="btn btn-success btn-lg">Đăng nhập</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+
+@section jsFooter{
+    <script src="~/Scripts/Controller/rating.js"></script>
+
+    <script>
+        $('.rating').on('change', function () {
+            // $(this).next('.label').text($(this).val());
+            // alert($(this).val());
+            $('#point_review').val($(this).val());
+        });
+        $(document).ready(function () {
+            $("#btn-review").click(function () {
+            var danhnhap_id = $(this).data('userid');
+            var product_id = @Model.id;
+            var content = $('#text_review').val();
+            var rating = $('#point_review').val();
+
+                var json_review = [];
+                json_review.push({
+                    Content: content,
+                    Rating: rating,
+                    User_id: danhnhap_id,
+                    Product_id: product_id
+                });
+
+                console.log(json_review);
+            $.ajax({
+                url: '/Product/addReview',
+                data: { json_review: JSON.stringify(json_review) },
+                type: 'POST',
+                dataType: 'json',
+                success: function (res) {
+                    if (res.status == true) {
+                        window.location.href = "/san-pham/" + "@Model.meta" + "/" + @Model.id;
+                        PNotify.success({
+                            title: 'THÔNG BÁO!!',
+                            text: 'Đánh giá sản phẩm thành công.'
+                        });
+                    } else {
+                            PNotify.error({
+                            title: 'THÔNG BÁO!!',
+                            text: 'Đã có lỗi xảy ra, bạn vui lòng đánh giá sản phẩm vào thời gian tới.'
+                        });
+                    }
+
+
+                }
+            });
+            });
+        });
+    </script>
+}

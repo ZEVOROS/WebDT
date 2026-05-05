@@ -1,0 +1,51 @@
+﻿@model IList<WebDT.Models.BanChay>
+@(Layout=null)
+<!-- jQuery phiên bản 3.x -->
+
+
+
+
+<div>
+    <div class="single-product-widget">
+        <center>
+            <h6 style="margin: 0; padding: 5px; background: orange; margin-left: 50px; margin-right: 50px;">BÁN CHẠY NHẤT</h6>
+        </center>
+        <hr style="padding:2px; background:orange; margin:0; border:0">
+
+        <!-- Slider Container -->
+        <div class="slick-slider">
+            @foreach (var i in Model)
+            {
+                <div style="margin-top:10px" class="single-wid-product">
+                    <a href="/san-pham/@i.meta/@i.Id"><img src="~/Content/img/@i.HinhAnh" alt="" class="product-thumb"></a>
+                    <h2><a style="text-decoration:none" href="/san-pham/@i.meta/@i.Id">@i.Ten_sp</a></h2>
+                    <div class="product-wid-rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div style="display:flex" class="product-wid-price">
+                        @if (i.NewPrice != null)
+                        {
+                            <ins style="color:red">@string.Format("{0:0,0đ}", i.NewPrice)</ins>
+                            <del style="color:lightpink">@string.Format("{0:0,0đ}", i.Price)</del>
+                        }
+                        else
+                        {
+                            <ins style="color:red">@string.Format("{0:0,0đ}", i.Price)</ins>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
